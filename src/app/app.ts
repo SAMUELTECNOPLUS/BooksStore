@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  template: `
+    <header>
+      <nav class="flex justify-center bg-gray-800 text-white p-4">
+        <ul class="flex gap-x-4">
+          <li>
+            <a [routerLink]="['/']">Home</a>
+          </li>
+          <li>
+            <a [routerLink]="['/favorites']">Favorites</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <router-outlet />
+  `,
+  styleUrl: './app.css',
+  imports: [RouterOutlet, RouterLink],
 })
-export class App {
-  protected readonly title = signal('bookstore');
+export class AppComponent {
+  title = 'ngrx-signal-store';
 }
